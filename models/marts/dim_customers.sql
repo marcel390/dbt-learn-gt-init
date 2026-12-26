@@ -4,6 +4,12 @@ with customers as (
 
 ),
 
+employees as (
+
+    select * from {{ ref('employees') }}
+
+),
+
 orders as (
 
     select * from {{ ref('stg_jaffle_shop__orders') }}
@@ -40,6 +46,7 @@ final as (
 
     select
         customers.customer_id,
+        employees.employee_id,
         customers.first_name,
         customers.last_name,
         customer_orders.first_order_date,
@@ -50,6 +57,7 @@ final as (
 
     from customers
 
+    left join employees using (customer_id)
     left join customer_orders using (customer_id)
     left join customer_lifetime_value using (customer_id)
 

@@ -9,6 +9,9 @@ models:
       - name: customer_id
         description: Unique identifier for the customer.
 
+      - name: employee_id
+        description: Identifier of the employee assigned to the customer; null if unassigned.
+
       - name: first_name
         description: Customer's first name.
 
