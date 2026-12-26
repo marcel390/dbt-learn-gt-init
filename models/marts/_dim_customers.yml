@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: >
+      Customer-level dimension combining customer details, order activity,
+      and customer lifetime value.
+    columns:
+      - name: customer_id
+        description: Unique identifier for the customer.
+
+      - name: first_name
+        description: Customer's first name.
+
+      - name: last_name
+        description: Customer's last name.
+
+      - name: first_order_date
+        description: Date of the customer's earliest order; null if they have no orders.
+
+      - name: most_recent_order_date
+        description: Date of the customer's latest order; null if they have no orders.
+
+      - name: number_of_orders
+        description: Number of orders placed by the customer, or 0 if they have no orders.
+
+      - name: customer_value_segment
+        description: "'high' for customers with more than two orders; otherwise 'low'."
+
+      - name: customer_lifetime_value
+        description: Sum of the customer's order amounts, or 0 if there is no lifetime value.
