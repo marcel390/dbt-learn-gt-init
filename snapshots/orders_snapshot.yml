@@ -1,0 +1,13 @@
+snapshots:
+  - name: orders_snapshot
+    description: "Snapshot of the orders table"
+    relation: source('jaffle_shop', 'orders')
+    config:
+      database: analytics
+      schema: snapshots
+      strategy: check
+      unique_key: id
+      check_cols:
+        - user_id
+        - order_date
+        - status
